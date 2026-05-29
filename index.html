@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Free Dryer Guide — Honest Handyman Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:       #CC0000;
+    --dark-red:  #990000;
+    --black:     #111111;
+    --off-white: #F8F5F0;
+    --gray:      #555555;
+    --light:     #EEEBE6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--off-white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    background: var(--black);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: var(--red);
+    border-radius: 50%;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    color: #999;
+    font-size: 16px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    color: white;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hero-title span {
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: #AAAAAA;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    max-width: 420px;
+  }
+
+  /* Checklist */
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #CCCCCC;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .check-list li::before {
+    content: '✓';
+    color: var(--red);
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* Form */
+  .form-wrap {
+    background: white;
+    border-top: 4px solid var(--red);
+    padding: 32px;
+    max-width: 420px;
+  }
+
+  .form-wrap h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: var(--black);
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #DDDDDD;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    color: var(--black);
+    background: var(--off-white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--red);
+    background: white;
+  }
+
+  .form-group input::placeholder { color: #BBBBBB; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--red);
+    color: white;
+    border: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .submit-btn:hover { background: var(--dark-red); }
+  .submit-btn:active { transform: scale(0.99); }
+
+  .privacy-note {
+    font-size: 11px;
+    color: #AAAAAA;
+    margin-top: 10px;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+  .success-msg .checkmark {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  .success-msg h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    color: var(--red);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .success-msg p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── HERO RIGHT ───────────────────────────────── */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pdf-mockup {
+    width: 280px;
+    background: white;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.5), -4px -4px 0 var(--red);
+    transform: rotate(2deg);
+    transition: transform 0.3s;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: rotate(2deg) translateY(0); }
+    50%       { transform: rotate(2deg) translateY(-10px); }
+  }
+
+  .pdf-cover {
+    background: var(--red);
+    padding: 36px 28px 28px;
+    text-align: center;
+  }
+
+  .pdf-icon { font-size: 40px; margin-bottom: 16px; }
+
+  .pdf-cover h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .pdf-cover p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-style: italic;
+  }
+
+  .pdf-body {
+    padding: 20px 24px;
+  }
+
+  .pdf-line {
+    height: 8px;
+    background: var(--light);
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .pdf-line.short { width: 60%; }
+  .pdf-line.med   { width: 80%; }
+  .pdf-line.full  { width: 100%; }
+  .pdf-line.red   { background: var(--red); opacity: 0.3; }
+
+  .pdf-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #BBBBBB;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 10px 0 4px;
+    border-top: 1px solid var(--light);
+    margin-top: 8px;
+  }
+
+  /* ── FEATURES STRIP ───────────────────────────── */
+  .features {
+    background: white;
+    border-top: 1px solid var(--light);
+    border-bottom: 1px solid var(--light);
+    padding: 48px 72px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .feature {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .feature-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    color: var(--black);
+  }
+
+  .feature p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    background: var(--black);
+    padding: 40px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .footer-brand span { color: var(--red); }
+
+  .footer-contact {
+    font-size: 14px;
+    color: #888;
+  }
+
+  .footer-contact a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .hero-left { padding: 60px 32px; }
+    .hero-right { display: none; }
+    .features { grid-template-columns: 1fr; padding: 40px 32px; }
+    footer { padding: 32px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="brand-tag">🔧 Honest Handyman Solutions</div>
+    <p class="hero-eyebrow">Free Download — No strings attached</p>
+    <h1 class="hero-title">Fix It<span>Or Replace It?</span></h1>
+    <p class="hero-sub">Your simple guide to knowing exactly what to do when your dryer breaks down — before you spend a dime.</p>
+
+    <ul class="check-list">
+      <li>How to identify your dryer type safely</li>
+      <li>The 50% money rule every homeowner needs to know</li>
+      <li>Red flags that mean stop using it right now</li>
+      <li>Electric vs. gas — what's different and what matters</li>
+      <li>A quick checklist to make the decision easy</li>
+    </ul>
+
+    <!-- FORM -->
+    <div class="form-wrap">
+      <h3>Get Your Free Guide</h3>
+      <div id="form-container">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="First and last name" autocomplete="name"/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@email.com" autocomplete="email"/>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">
+          Send Me the Free Guide →
+        </button>
+        <p class="privacy-note">🔒 No spam. Your info stays private. Unsubscribe anytime.</p>
+      </div>
+      <div class="success-msg" id="success">
+        <div class="checkmark">✅</div>
+        <h3>Check Your Inbox!</h3>
+        <p>Your guide is on its way. If you don't see it in a few minutes, check your spam folder.</p>
+        <br/>
+        <p style="font-size:13px; color:#999;">Questions? Call or text us at<br/><strong style="color:#CC0000;">256-606-5399</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF MOCKUP -->
+  <div class="hero-right">
+    <div class="pdf-mockup">
+      <div class="pdf-cover">
+        <div class="pdf-icon">🔧</div>
+        <h2>Fix It Or Replace It?</h2>
+        <p>Your Simple Dryer Decision Guide</p>
+      </div>
+      <div class="pdf-body">
+        <div class="pdf-line red full"></div>
+        <div class="pdf-line full"></div>
+        <div class="pdf-line med"></div>
+        <div class="pdf-line full"></div>
+        <div class="pdf-line short"></div>
+        <div class="pdf-line full"></div>
+        <div class="pdf-line med"></div>
+        <div class="pdf-line red full"></div>
+        <div class="pdf-line full"></div>
+        <div class="pdf-line short"></div>
+        <div class="pdf-brand">Honest Handyman Solutions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature">
+    <div class="feature-icon">📋</div>
+    <div>
+      <h4>9-Page Guide</h4>
+      <p>Everything you need to know in plain, simple language. No confusing technical jargon.</p>
+    </div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">💰</div>
+    <div>
+      <h4>Save Money</h4>
+      <p>Know when a repair is worth it and when you're throwing good money after bad.</p>
+    </div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🔥</div>
+    <div>
+      <h4>Stay Safe</h4>
+      <p>Dryers are a leading cause of house fires. This guide covers the warning signs to never ignore.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Honest <span>Handyman</span> Solutions</div>
+  <div class="footer-contact">
+    Questions? Call or text us: <a href="tel:2566065399">256-606-5399</a>
+  </div>
+</footer>
+
+<script>
+  // ── REPLACE THIS with your actual Google Form submit URL ──
+  // See setup instructions below on how to get this URL
+  var GOOGLE_FORM_URL = "1FAIpQLScg-a6Yo5J3zeq1aSxeS3FOxK1CkiwwW-kLSd8Cprc8H4u07w";
+
+  var ENTRY_NAME  = "entry.1922520874";
+  var ENTRY_EMAIL = "entry.1142071900";
+
+  function handleSubmit() {
+    var name  = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+
+    if (!name) { alert("Please enter your name."); return; }
+    if (!email || !email.includes('@')) { alert("Please enter a valid email."); return; }
+
+    // Submit to Google Form silently via hidden iframe
+    var iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    var url = "https://docs.google.com/forms/d/e/" + GOOGLE_FORM_URL +
+              "/formResponse?usp=pp_url&" +
+              ENTRY_NAME + "=" + encodeURIComponent(name) + "&" +
+              ENTRY_EMAIL + "=" + encodeURIComponent(email) + "&submit=Submit";
+
+    iframe.src = url;
+
+    // Show success message
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
